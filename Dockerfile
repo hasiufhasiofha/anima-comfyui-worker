@@ -1,5 +1,9 @@
 FROM runpod/worker-comfyui:5.8.5-base
 
+# https://github.com/runpod-workers/worker-comfyui/issues/139#issuecomment-3038263143
+RUN sed 's/ --disable-metadata//g' -i /start.sh
+RUN sed 's/payload = {"prompt": workflow, "client_id": client_id}/payload = {"prompt": workflow, "client_id": client_id, "extra_data": {"extra_pnginfo": {"workflow": workflow}}}/' -i /handler.py
+
 # Install huggingface_hub for downloading models
 RUN pip install --no-cache-dir huggingface_hub
 
