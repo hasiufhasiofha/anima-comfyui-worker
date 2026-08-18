@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.8.7-base
+FROM runpod/worker-comfyui:5.8.6-base
 
 # https://github.com/runpod-workers/worker-comfyui/issues/139#issuecomment-3038263143
 RUN sed 's/ --disable-metadata//g' -i /start.sh
